@@ -1,0 +1,67 @@
+    <!DOCTYPE html>
+    <html lang="es">
+        <head>
+            <meta charset="UTF-8" />
+            <title>VUE</title>
+            <link rel="stylesheet" href="css/bootstrap.min.css" />
+            <link rel="stylesheet" href="css/estilos.css" />
+            <script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script>
+            <link rel="stylesheet" href="css/gokuStyle.css">
+        
+        </head>
+        <body>
+            <header class="bg-success text-center text-white">
+                <span class="h2">VUE</span>
+            </header>
+    
+            <section class="container-fluid text-center" id="contenedor">
+                <div  v-if="!personajeSeleccionado" class="row">
+                    <h2>{{personajeSeleccionado}}</h2>
+                    <h2 class="col-12">VUE API Personajes DragonBall</h2>
+    
+                    <div class="card col-2" v-for="personaje in personajesFiltrados" :key="personaje.id">
+    
+                        <img class="card-img-top" :src="personaje.image" :title="personaje.name">
+                    </img>
+    
+                    <div class="card-body">
+                        <h5 class="card-title">{{personaje.name}}</h5>
+                        <p class="card-text">Ki: {{personaje.ki}}</p>
+                        <h5 class="card-title">Raza: {{personaje.race}}</h5>
+                        <button class="btn btn-primary" @click="ver(personaje)">Ver más...</button>
+                    </div>
+    
+                    </div>
+    
+                </div>
+                
+            <div class="bg-dark text-center text-white">
+                <div class="container d-flex justify-content-between">
+                    <button class="btn filter-btn" @click="filtrarPorCategoria('Saiyan')">Saiyans</button>
+                    <button class="btn filter-btn" @click="filtrarPorCategoria('Namekian')">Namekians</button>
+                    <button class="btn filter-btn" @click="filtrarPorCategoria('Frieza Race')">Frieza Race</button>
+                    <button class="btn filter-btn" @click="filtrarPorCategoria('Human')">Human</button>
+                    <button class="btn filter-btn" @click="filtrarPorCategoria('Android')">Android</button>
+                </div>
+                <span class="h2">Frameworks</span>
+            </div>
+
+            <div v-if="personajeSeleccionado" class="popup">
+                <div class="popup-contenido">
+                    <h2>{{personajeSeleccionado.name}}</h2>
+                    <p>Ki: {{personajeSeleccionado.ki}}</p>
+                    <p>Raza: {{personajeSeleccionado.race}}</p>
+                    <p>{{personajeSeleccionado.description}}</p>
+                    <button class="btn btn-danger" @click="cerrar">Cerrar</button>
+                </div>
+            </div>
+
+    
+            </section>
+    
+            <script src="js/vue3.js"></script>
+            <!--https://github.com/axios/axios-->
+            <script src="js/funciones.js"></script>
+            <script src="js/axios.min.js"></script>
+        </body>
+    </html>
